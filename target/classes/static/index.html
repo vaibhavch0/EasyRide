@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideEasy - Car & Bike Rentals</title>
+    <meta name="description"
+        content="Premium car and bike rentals with optional professional drivers. Rent. Ride. Explore.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-lg fixed w-full z-50" aria-label="Primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <a href="#home" class="flex items-center focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">R</span>
+                        </div>
+                        <span class="ml-2 text-2xl font-bold text-gray-800">RideEasy</span>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Home</a>
+                    <a href="#vehicles" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Vehicles</a>
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Services</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Contact</a>
+                    <button onclick="showBookingForm()"
+                        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">Book
+                        Now</button>
+                    <button onclick="openBookingsModal()"
+                        class="border border-gray-300 text-gray-800 px-6 py-2 rounded-lg hover:bg-gray-100 transition duration-300">View
+                        Bookings</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-gradient pt-16 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="text-center fade-in">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">Rent. Ride. Explore.</h1>
+                <p class="text-xl text-white mb-8 max-w-2xl mx-auto">Premium car and bike rentals with professional
+                    drivers. Your journey starts here.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showBookingForm()"
+                        class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 shadow-lg">Book
+                        Your Ride</button>
+                    <a href="#vehicles"
+                        class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-300 text-center">View
+                        Fleet</a>
+                    <button onclick="openBookingsModal()"
+                        class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-300">View
+                        Bookings</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vehicles" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Choose Your Ride</h2>
+                <p class="text-xl text-gray-600">Premium vehicles for every occasion</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg card-hover p-6 border" aria-label="Economy Cars">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🚗</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Economy Cars</h3>
+                        <p class="text-gray-600">Perfect for city rides and daily commutes</p>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between"><span class="text-gray-600">Starting from</span><span
+                                class="font-bold text-blue-600">₹1500/day</span></div>
+                        <div class="flex justify-between"><span class="text-gray-600">With Driver</span><span
+                                class="font-bold text-green-600">+₹200/day</span></div>
+                    </div>
+                    <button onclick="selectVehicle('economy')"
+                        class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-300">Select
+                        Economy</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg card-hover p-6 border" aria-label="Premium Cars">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🚙</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Premium Cars</h3>
+                        <p class="text-gray-600">Luxury vehicles for special occasions</p>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between"><span class="text-gray-600">Starting from</span><span
+                                class="font-bold text-blue-600">₹2500/day</span></div>
+                        <div class="flex justify-between"><span class="text-gray-600">With Driver</span><span
+                                class="font-bold text-green-600">+₹400/day</span></div>
+                    </div>
+                    <button onclick="selectVehicle('premium')"
+                        class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition duration-300">Select
+                        Premium</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg card-hover p-6 border" aria-label="Bikes">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🏍️</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Bikes</h3>
+                        <p class="text-gray-600">Quick and efficient for solo rides</p>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between"><span class="text-gray-600">Starting from</span><span
+                                class="font-bold text-blue-600">₹800/day</span></div>
+                        <div class="flex justify-between"><span class="text-gray-600">Self Drive Only</span><span
+                                class="font-bold text-gray-500">-</span></div>
+                    </div>
+                    <button onclick="selectVehicle('bike')"
+                        class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition duration-300">Select
+                        Bike</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600">Everything you need for a perfect ride</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"><span
+                            class="text-2xl">👨‍✈️</span></div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Professional Drivers</h3>
+                    <p class="text-gray-600">Experienced and licensed drivers for your safety</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"><span
+                            class="text-2xl">🕒</span></div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">24/7 Service</h3>
+                    <p class="text-gray-600">Round the clock availability for your convenience</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🛡️</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Full Insurance</h3>
+                    <p class="text-gray-600">Comprehensive coverage for peace of mind</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📱</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Easy Booking</h3>
+                    <p class="text-gray-600">Simple online booking with instant confirmation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" role="dialog" aria-modal="true"
+        aria-labelledby="bookingTitle">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="bookingTitle" class="text-2xl font-bold text-gray-800">Book Your Ride</h3>
+                    <button onclick="closeBookingForm()" class="text-gray-500 hover:text-gray-700"
+                        aria-label="Close booking form"><span class="text-2xl">&times;</span></button>
+                </div>
+                <form id="bookingForm" onsubmit="submitBooking(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="vehicleType" class="block text-sm font-medium text-gray-700 mb-2">Vehicle
+                                Type</label>
+                            <select id="vehicleType"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required>
+                                <option value="">Select Vehicle</option>
+                                <option value="economy">Economy Car (₹1500/day)</option>
+                                <option value="premium">Premium Car (₹2500/day)</option>
+                                <option value="bike">Bike (₹800/day)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="driverOption" class="block text-sm font-medium text-gray-700 mb-2">Driver
+                                Option</label>
+                            <select id="driverOption"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="self">Self Drive</option>
+                                <option value="driver">With Driver (+₹200-400/day)</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="pickupDate" class="block text-sm font-medium text-gray-700 mb-2">Pickup
+                                    Date</label>
+                                <input type="date" id="pickupDate"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    required>
+                            </div>
+                            <div>
+                                <label for="returnDate" class="block text-sm font-medium text-gray-700 mb-2">Return
+                                    Date</label>
+                                <input type="date" id="returnDate"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="pickupLocation" class="block text-sm font-medium text-gray-700 mb-2">Pickup
+                                Location</label>
+                            <input type="text" id="pickupLocation" placeholder="Enter pickup address"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <label for="customerName" class="block text-sm font-medium text-gray-700 mb-2">Your
+                                Name</label>
+                            <input type="text" id="customerName" placeholder="Enter your full name"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <label for="phoneNumber" class="block text-sm font-medium text-gray-700 mb-2">Phone
+                                Number</label>
+                            <input type="tel" id="phoneNumber" placeholder="Enter your phone number"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required pattern="[0-9]{10}" title="Enter 10 digit number">
+                        </div>
+                        <div class="text-sm text-gray-500" id="pricingHint"></div>
+                        <div class="text-sm text-blue-600" id="estimate"></div>
+                    </div>
+                    <div class="mt-6">
+                        <button id="submitBtn" type="submit"
+                            class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-300 font-semibold disabled:opacity-60 disabled:cursor-not-allowed">Confirm
+                            Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookingsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" role="dialog" aria-modal="true"
+        aria-labelledby="bookingsTitle">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="bookingsTitle" class="text-2xl font-bold text-gray-800">Your Bookings</h3>
+                    <button onclick="closeBookingsModal()" class="text-gray-500 hover:text-gray-700"
+                        aria-label="Close bookings"><span class="text-2xl">&times;</span></button>
+                </div>
+                <div id="bookingsContent" class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th
+                                    class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    ID</th>
+                                <th
+                                    class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Vehicle</th>
+                                <th
+                                    class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Driver</th>
+                                <th
+                                    class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Dates</th>
+                                <th
+                                    class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Surcharge</th>
+                                <th
+                                    class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Total</th>
+                                <th class="px-4 py-2"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTable" class="bg-white divide-y divide-gray-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="successMessage"
+        class="fixed top-4 right-4 bg-green-600 text-white px-6 py-4 rounded-lg shadow-lg z-50 hidden" role="status"
+        aria-live="polite">
+        <div class="flex items-center"><span class="text-xl mr-2">✓</span><span id="successText">Booking confirmed!
+                We'll contact you shortly.</span></div>
+    </div>
+
+    <footer id="contact" class="bg-gray-800 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">R</span>
+                        </div><span class="ml-2 text-2xl font-bold">RideEasy</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted partner for premium vehicle rentals with professional drivers.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white">Home</a></li>
+                        <li><a href="#vehicles" class="hover:text-white">Vehicles</a></li>
+                        <li><a href="#services" class="hover:text-white">Services</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Car Rentals</li>
+                        <li>Bike Rentals</li>
+                        <li>Driver Services</li>
+                        <li>24/7 Support</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>📞 +91 98765 43210</p>
+                        <p>✉️ info@rideeasy.com</p>
+                        <p>📍 123 Main Street, City</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 RideEasy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const PRICING = { economy: { perDay: 1500, driverPerDay: 200 }, premium: { perDay: 2500, driverPerDay: 400 }, bike: { perDay: 800, driverPerDay: 0 } };
+
+        function setMinDates() {
+            const today = new Date(); today.setHours(0, 0, 0, 0); const todayStr = today.toISOString().split('T')[0];
+            document.getElementById('pickupDate').min = todayStr; document.getElementById('returnDate').min = todayStr;
+        }
+        function dateDiffInDays(aStr, bStr) {
+            const a = new Date(aStr), b = new Date(bStr); const MS = 86400000;
+            const d = Math.max(1, Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / MS));
+            return d;
+        }
+        function updateDriverAvailability() {
+            const type = document.getElementById('vehicleType').value; const driverOption = document.getElementById('driverOption');
+            if (type === 'bike') { driverOption.value = 'self'; driverOption.disabled = true; } else { driverOption.disabled = false; }
+            updatePricingHint(); updateEstimate();
+        }
+        function updatePricingHint() {
+            const type = document.getElementById('vehicleType').value; const hint = document.getElementById('pricingHint'); if (!type) { hint.textContent = ''; return; }
+            const p = PRICING[type]; const driverText = type === 'bike' ? 'Self-drive only' : `Driver +₹${p.driverPerDay}/day`;
+            hint.textContent = `${type === 'economy' ? 'Economy' : type === 'premium' ? 'Premium' : 'Bike'} pricing: ₹${p.perDay}/day. ${driverText}.`;
+        }
+        function updateEstimate() {
+            const type = document.getElementById('vehicleType').value; const driver = document.getElementById('driverOption').value;
+            const pickup = document.getElementById('pickupDate').value; const ret = document.getElementById('returnDate').value; const estimate = document.getElementById('estimate');
+            if (!type || !pickup || !ret) { estimate.textContent = ''; return; } if (ret < pickup) { estimate.textContent = 'Return date must be after pickup.'; return; }
+            const days = dateDiffInDays(pickup, ret);
+            const daily = PRICING[type].perDay * days;
+            const driverPerDay = driver === 'driver' ? PRICING[type].driverPerDay : 0;
+            const driverTotal = driverPerDay * days;
+            const total = daily + driverTotal;
+            estimate.textContent = `Estimated: ₹${total} (${days} day(s): vehicle ₹${daily} + driver ₹${driverTotal}).`;
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            setMinDates(); updatePricingHint();
+            document.getElementById('pickupDate').addEventListener('change', function () { document.getElementById('returnDate').min = this.value || document.getElementById('pickupDate').min; updateEstimate(); });
+            document.getElementById('returnDate').addEventListener('change', updateEstimate);
+            document.getElementById('vehicleType').addEventListener('change', updateDriverAvailability);
+            document.getElementById('driverOption').addEventListener('change', updateEstimate);
+            document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function (e) { const href = this.getAttribute('href'); if (href && href.startsWith('#')) { e.preventDefault(); const t = document.querySelector(href); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
+        });
+        function showBookingForm() { document.getElementById('bookingModal').classList.remove('hidden'); setTimeout(() => { document.getElementById('vehicleType').focus(); }, 0); }
+        function closeBookingForm() { document.getElementById('bookingModal').classList.add('hidden'); }
+        function selectVehicle(type) { showBookingForm(); document.getElementById('vehicleType').value = type; updateDriverAvailability(); }
+        async function submitBooking(event) {
+            event.preventDefault(); const btn = document.getElementById('submitBtn'); btn.disabled = true;
+            const data = {
+                vehicleType: document.getElementById('vehicleType').value,
+                driverOption: document.getElementById('driverOption').value,
+                pickupDate: document.getElementById('pickupDate').value,
+                returnDate: document.getElementById('returnDate').value,
+                pickupLocation: document.getElementById('pickupLocation').value.trim(),
+                customerName: document.getElementById('customerName').value.trim(),
+                phoneNumber: document.getElementById('phoneNumber').value.trim()
+            };
+            if (!data.vehicleType) { alert('Please select a vehicle type'); btn.disabled = false; return; }
+            if (!data.pickupDate || !data.returnDate) { alert('Please choose pickup and return dates'); btn.disabled = false; return; }
+            if (data.returnDate < data.pickupDate) { alert('Return date must be after pickup date'); btn.disabled = false; return; }
+            try {
+                const res = await fetch('/api/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                if (!res.ok) { const text = await res.text(); throw new Error(text || 'Request failed'); }
+                const json = await res.json();
+                closeBookingForm(); document.getElementById('successText').textContent = json.message || 'Booking confirmed!'; showSuccessMessage();
+                document.getElementById('bookingForm').reset(); updatePricingHint(); updateEstimate();
+            } catch (err) { alert('Failed to submit booking: ' + err.message); }
+            finally { btn.disabled = false; }
+        }
+        function showSuccessMessage() { const el = document.getElementById('successMessage'); el.classList.remove('hidden'); setTimeout(() => { el.classList.add('hidden'); }, 5000); }
+        document.addEventListener('click', function (e) { const modal = document.getElementById('bookingModal'); if (!modal.classList.contains('hidden') && e.target === modal) { closeBookingForm(); } });
+        async function openBookingsModal() {
+            const modal = document.getElementById('bookingsModal');
+            modal.classList.remove('hidden');
+            await loadBookings();
+        }
+        function closeBookingsModal() { document.getElementById('bookingsModal').classList.add('hidden'); }
+        async function loadBookings() {
+            const tbody = document.getElementById('bookingsTable');
+            tbody.innerHTML = '<tr><td class="px-4 py-3 text-gray-500" colspan="7">Loading...</td></tr>';
+            try {
+                const res = await fetch('/api/bookings');
+                if (!res.ok) throw new Error('Failed to load');
+                const items = await res.json();
+                if (!Array.isArray(items) || items.length === 0) {
+                    tbody.innerHTML = '<tr><td class="px-4 py-3 text-gray-500" colspan="7">No bookings yet.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = items.map(b => {
+                    const dates = `${b.pickupDate} → ${b.returnDate}`;
+                    const surchargeVal = (b.driverSurchargeTotal !== null && b.driverSurchargeTotal !== undefined) ? b.driverSurchargeTotal : 0;
+                    const total = (b.totalAmount !== null && b.totalAmount !== undefined)
+                        ? b.totalAmount
+                        : ((b.vehicleTotal || 0) + surchargeVal);
+                    const driver = b.driverOption === 'driver' ? 'With driver' : 'Self-drive';
+                    return `<tr>
+                        <td class="px-4 py-3 text-sm text-gray-800">${b.id}</td>
+                        <td class="px-4 py-3 text-sm text-gray-800">${b.vehicleType} ${b.vehiclePerDay ? `(₹${b.vehiclePerDay}/day)` : ''}</td>
+                        <td class="px-4 py-3 text-sm text-gray-800">${driver}</td>
+                        <td class="px-4 py-3 text-sm text-gray-800">${dates} ${b.days ? `(${b.days} day(s))` : ''}</td>
+                        <td class="px-4 py-3 text-sm text-gray-800">₹${surchargeVal}${b.driverPerDay ? ` (₹${b.driverPerDay}/day)` : ''}</td>
+                        <td class="px-4 py-3 text-sm text-gray-800">₹${total}</td>
+                        <td class="px-4 py-3 text-right">
+                            <button class="text-red-600 hover:text-red-800" onclick="cancelBooking('${b.id}')">Cancel</button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = '<tr><td class="px-4 py-3 text-red-600" colspan="7">Failed to load bookings.</td></tr>';
+            }
+        }
+        async function cancelBooking(id) {
+            if (!confirm('Cancel this booking?')) return;
+            try {
+                const res = await fetch(`/api/bookings/${id}`, { method: 'DELETE' });
+                if (!res.ok && res.status !== 204) throw new Error('Failed to cancel');
+                await loadBookings();
+            } catch (err) {
+                alert('Failed to cancel booking');
+            }
+        }
+    </script>
+
+    <!-- Floating View Bookings Button -->
+    <button onclick="openBookingsModal()" aria-label="View Bookings"
+        class="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg px-5 py-3 md:hidden">
+        View Bookings
+    </button>
+</body>
+
+</html>

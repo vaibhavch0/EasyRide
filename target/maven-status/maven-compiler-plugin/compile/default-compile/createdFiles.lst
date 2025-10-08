@@ -1,0 +1,7 @@
+com/rideeasy/easyride/booking/BookingResponse.class
+com/rideeasy/easyride/booking/BookingRepository.class
+com/rideeasy/easyride/booking/BookingController.class
+com/rideeasy/easyride/config/WebConfig.class
+com/rideeasy/easyride/EasyrideApplication.class
+com/rideeasy/easyride/booking/Booking.class
+com/rideeasy/easyride/booking/CreateBookingRequest.class
